@@ -1,0 +1,27 @@
+[project]
+name = "jupydocker"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "jupyter>=1.1.1",
+    "loguru>=0.7.3",
+    "pandas>=3.0.2"
+]
+
+[dependency-groups]
+dev = [
+    "poethepoet>=0.44.0",
+    "ruff>=0.15.11",
+]
+
+[tool.poe.tasks]
+# test = "pytest tests/"
+lint = "ruff check ."
+format = "ruff format ."
+build = "docker build --tag jupydocker:latest ."
+up = "docker compose up"
+down = "docker compose down"
+start = ["lint", "format", "build", "up"]
+stop = ["down"]

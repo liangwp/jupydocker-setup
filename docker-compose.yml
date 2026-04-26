@@ -1,0 +1,13 @@
+networks:
+  default:
+    name: jupydocker-net
+
+services:
+  jupydocker:
+    build: .
+    image: jupydocker:latest
+    env_file:
+      - ./.env
+    networks:
+      - default
+
